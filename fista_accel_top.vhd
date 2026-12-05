@@ -535,9 +535,9 @@ begin
     	                                              
     );
     
- --app_wdf_data_o <= (others=>'0');       --: out std_logic_vector(511 downto 0);.
+ --app_wdf_data_o <= (others=>'0');       --: out std_logic_vector(511 downto 0);
    app_wdf_data_o <= DATA_512_MINUS_80 & data_to_mem_intf_fr_mem_in_buffer;
-   app_wdf_data_o <= DATA_512_ZEROS;
+   --app_wdf_data_o <= DATA_512_ZEROS;
     -----------------------------------------
     --  init_and_inbound flow
     -----------------------------------------	
@@ -1318,8 +1318,8 @@ begin
   
     -----------------------------------------
     -- Test Transpose mem_intf with H image (a + b*i)
-    -----------------------------------------.
-  enable_test_sram_t2_mem_wr_en_vec_int_mux_select(0) <= sram_wr_en_int;
+    -----------------------------------------
+  --enable_test_sram_t2_mem_wr_en_vec_int_mux_select(0) <= sram_wr_en_int;
 
   u6_test_h_p17 : entity work.mem2_test_module_h_src_image
   GENERIC MAP(
@@ -1770,15 +1770,15 @@ end process mux_to_buffer_control_and_read_p11;
     
     -----------------------------------------
     -- ???  Add a stub for mem_intf
-    -----------------------------------------
+    -----------------------------------------.
     	
-    app_cmd_o       <= (others=> '0');
-    app_addr_o      <= (others=> '0');
-    app_en_o        <= '0';
-    app_wdf_mask_o  <= (others=> '0');
-    app_wdf_data_o  <= (others=> '0');
-    app_wdf_end_o   <= '0';  
-    app_wdf_wren_o  <= '0';
+    --app_cmd_o       <= (others=> '0');
+    --app_addr_o      <= (others=> '0');
+    --app_en_o        <= '0';
+    --app_wdf_mask_o  <= (others=> '0');
+   --app_wdf_data_o  <= (others=> '0');
+    --app_wdf_end_o   <= '0';  
+    --app_wdf_wren_o  <= '0';
       
     -----------------------------------------
     --  Assignments

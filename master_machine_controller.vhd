@@ -262,32 +262,32 @@ BEGIN
   
  end generate g_use_u1_no_debug;
  
- g_use_u1_h_init_debug : if g_USE_DEBUG_MODE_i = 1 generate -- default condition
+ --g_use_u1_h_init_debug : if g_USE_DEBUG_MODE_i = 1 generate -- default condition
 
-    st_mach_controller_registers : process( clk_i, rst_i )
-      begin
-       if( rst_i = '1') then
+ --   st_mach_controller_registers : process( clk_i, rst_i )
+ --     begin
+ --      if( rst_i = '1') then
        	
        	
         -- decoder 
-        decoder_st_r                <= "0011"; -- init state
-        master_mode_r               <= (others=>'0');
+ --       decoder_st_r                <= "0011"; -- init state
+ --       master_mode_r               <= (others=>'0');
         
-        ps_controller               <= state_wr_fwd_2d_A;
+ --       ps_controller               <= state_wr_fwd_2d_A;
         			
-       elsif(clk_i'event and clk_i = '1') then
+ --      elsif(clk_i'event and clk_i = '1') then
          
         -- decoder
-        decoder_st_r                <= decoder_st_d;
-        master_mode_r               <= master_mode_d;
+ --       decoder_st_r                <= decoder_st_d;
+ --       master_mode_r               <= master_mode_d;
         
-        ps_controller               <= ns_controller;       			           	
+ --       ps_controller               <= ns_controller;       			           	
             	
-       end if;
-   end process st_mach_controller_registers;
+ --      end if;
+ --  end process st_mach_controller_registers;
   
           	
- end generate g_use_u1_h_init_debug;
+ --end generate g_use_u1_h_init_debug;
  
  -----------------------------------------
   -- Decode stop Commands 
