@@ -222,6 +222,16 @@ end
     repeat (10) @(posedge aclk);
     
     
+    
+    // NO READING OF FFT thru AXI in pure simulation !
+    
+    
+     
+    //@(posedge aresetn); 
+     repeat (10) @(posedge aclk); 
+    
+    
+    
     // Set debug mode OFF
     //axi_write32(SLV0,32'h00000000 & 32'h00000F00);
     axi_write32_masked(SLV0,32'h00000000,32'h00000100);
@@ -330,6 +340,15 @@ end
     
     //@(posedge aresetn); 
     repeat (10) @(posedge aclk);
+   
+    
+    // NO READING OF FFT thru AXI in pure simulation !
+    
+    
+     
+    //@(posedge aresetn); 
+    repeat (10) @(posedge aclk); 
+    
   
     
     // Set debug mode OFF

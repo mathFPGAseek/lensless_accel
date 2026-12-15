@@ -146,7 +146,7 @@ begin
     -----------------------------------------.
     -- H H_star St mach contoller
     -----------------------------------------	 
-    U0 : entity xil_defaultlib.h_hstar_inbound_state_machine_controller 
+    U0 : entity work.h_hstar_inbound_state_machine_controller 
     
     GENERIC MAP(
     	   g_USE_DEBUG_MODE_i => g_USE_DEBUG_MODE_i
@@ -176,140 +176,140 @@ begin
 --   Port 2 : C + Di
 --   (AC - BD) Re + (AD + BC) Im
 
---U1: entity xil_defaultlib.fp_mult -- A(Re)*C(Re)
---  PORT MAP ( 
---  aclk                   => clk_i,    --- aclk : in STD_LOGIC;
---  aresetn                => not(rst_i),
---  s_axis_a_tvalid        => port_1_valid_in_i,         -- s_axis_a_tvalid : in STD_LOGIC;
---  s_axis_a_tready        => port_1_u1_rdy,         -- s_axis_a_tready : out STD_LOGIC;
---  s_axis_a_tdata         => port_1_data_in_i(31 downto 0),         -- s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
---  s_axis_b_tvalid        => port_2_valid_in_i,         -- s_axis_b_tvalid : in STD_LOGIC;
---  s_axis_b_tready        => port_2_u1_rdy,         -- s_axis_b_tready : out STD_LOGIC;
---  s_axis_b_tdata         => port_2_data_in_i(31 downto 0),         -- s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
---  m_axis_result_tvalid   => ac_data_valid,         -- m_axis_result_tvalid : out STD_LOGIC;
---  m_axis_result_tready   => '1',         -- m_axis_result_tready : in STD_LOGIC;
---  m_axis_result_tdata    => ac_data         -- m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
---  );
+U1: entity work.fp_mult -- A(Re)*C(Re)
+  PORT MAP ( 
+  aclk                   => clk_i,    --- aclk : in STD_LOGIC;
+  aresetn                => not(rst_i),
+  s_axis_a_tvalid        => port_1_valid_in_i,         -- s_axis_a_tvalid : in STD_LOGIC;
+  s_axis_a_tready        => port_1_u1_rdy,         -- s_axis_a_tready : out STD_LOGIC;
+  s_axis_a_tdata         => port_1_data_in_i(31 downto 0),         -- s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+  s_axis_b_tvalid        => port_2_valid_in_i,         -- s_axis_b_tvalid : in STD_LOGIC;
+  s_axis_b_tready        => port_2_u1_rdy,         -- s_axis_b_tready : out STD_LOGIC;
+  s_axis_b_tdata         => port_2_data_in_i(31 downto 0),         -- s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+  m_axis_result_tvalid   => ac_data_valid,         -- m_axis_result_tvalid : out STD_LOGIC;
+  m_axis_result_tready   => '1',         -- m_axis_result_tready : in STD_LOGIC;
+  m_axis_result_tdata    => ac_data         -- m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
+  );
   
-  port_1_u1_rdy <= '0';
-  port_2_u1_rdy <= '0';
-  ac_data <= (others => '0');
-  ac_data_valid <= '0';
+--  port_1_u1_rdy <= '0';
+--  port_2_u1_rdy <= '0';
+--  ac_data <= (others => '0');
+--  ac_data_valid <= '0';
   
  
 
---U2: entity xil_defaultlib.fp_mult -- B(Im)*D(Im)
---  PORT MAP ( 
---  aclk                   => clk_i,    --- aclk : in STD_LOGIC;
---  aresetn                => not(rst_i),
---  s_axis_a_tvalid        => port_1_valid_in_i,         -- s_axis_a_tvalid : in STD_LOGIC;
---  s_axis_a_tready        => port_1_u2_rdy,         -- s_axis_a_tready : out STD_LOGIC;
---  s_axis_a_tdata         => port_1_data_in_i(71 downto 40),         -- s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
---  s_axis_b_tvalid        => port_2_valid_in_i,         -- s_axis_b_tvalid : in STD_LOGIC;
---  s_axis_b_tready        => port_2_u2_rdy,         -- s_axis_b_tready : out STD_LOGIC;
---  s_axis_b_tdata         => port_2_data_in_i(71 downto 40),         -- s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
---  m_axis_result_tvalid   => bd_data_valid,         -- m_axis_result_tvalid : out STD_LOGIC;
---  m_axis_result_tready   => '1',         -- m_axis_result_tready : in STD_LOGIC;
---  m_axis_result_tdata    => bd_data         -- m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
---  ); 
+U2: entity work.fp_mult -- B(Im)*D(Im)
+  PORT MAP ( 
+  aclk                   => clk_i,    --- aclk : in STD_LOGIC;
+  aresetn                => not(rst_i),
+  s_axis_a_tvalid        => port_1_valid_in_i,         -- s_axis_a_tvalid : in STD_LOGIC;
+  s_axis_a_tready        => port_1_u2_rdy,         -- s_axis_a_tready : out STD_LOGIC;
+  s_axis_a_tdata         => port_1_data_in_i(71 downto 40),         -- s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+  s_axis_b_tvalid        => port_2_valid_in_i,         -- s_axis_b_tvalid : in STD_LOGIC;
+  s_axis_b_tready        => port_2_u2_rdy,         -- s_axis_b_tready : out STD_LOGIC;
+  s_axis_b_tdata         => port_2_data_in_i(71 downto 40),         -- s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+  m_axis_result_tvalid   => bd_data_valid,         -- m_axis_result_tvalid : out STD_LOGIC;
+  m_axis_result_tready   => '1',         -- m_axis_result_tready : in STD_LOGIC;
+  m_axis_result_tdata    => bd_data         -- m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
+  ); 
   
   
-  port_1_u2_rdy <= '0';
-  port_2_u2_rdy <= '0';
-  bd_data <= (others => '0');
-  bd_data_valid <= '0';
+  --port_1_u2_rdy <= '0';
+  --port_2_u2_rdy <= '0';
+  --bd_data <= (others => '0');
+  --bd_data_valid <= '0';
 
 
 
---U3: entity xil_defaultlib.fp_mult -- A(Re)*D(Im).
---  PORT MAP ( 
---  aclk                   => clk_i,    --- aclk : in STD_LOGIC;
---  aresetn                => not(rst_i),
---  s_axis_a_tvalid        => port_1_valid_in_i,         -- s_axis_a_tvalid : in STD_LOGIC;
---  s_axis_a_tready        => port_1_u3_rdy,         -- s_axis_a_tready : out STD_LOGIC;
---  s_axis_a_tdata         => port_1_data_in_i(31 downto 0),         -- s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
---  s_axis_b_tvalid        => port_2_valid_in_i,         -- s_axis_b_tvalid : in STD_LOGIC;
---  s_axis_b_tready        => port_2_u3_rdy,         -- s_axis_b_tready : out STD_LOGIC;
---  s_axis_b_tdata         => port_2_data_in_i(71 downto 40),         -- s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
---  m_axis_result_tvalid   => ad_data_valid,         -- m_axis_result_tvalid : out STD_LOGIC;
---  m_axis_result_tready   => '1',         -- m_axis_result_tready : in STD_LOGIC;
---  m_axis_result_tdata    => ad_data         -- m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
---  );
+U3: entity work.fp_mult -- A(Re)*D(Im).
+  PORT MAP ( 
+  aclk                   => clk_i,    --- aclk : in STD_LOGIC;
+  aresetn                => not(rst_i),
+  s_axis_a_tvalid        => port_1_valid_in_i,         -- s_axis_a_tvalid : in STD_LOGIC;
+  s_axis_a_tready        => port_1_u3_rdy,         -- s_axis_a_tready : out STD_LOGIC;
+  s_axis_a_tdata         => port_1_data_in_i(31 downto 0),         -- s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+  s_axis_b_tvalid        => port_2_valid_in_i,         -- s_axis_b_tvalid : in STD_LOGIC;
+  s_axis_b_tready        => port_2_u3_rdy,         -- s_axis_b_tready : out STD_LOGIC;
+  s_axis_b_tdata         => port_2_data_in_i(71 downto 40),         -- s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+  m_axis_result_tvalid   => ad_data_valid,         -- m_axis_result_tvalid : out STD_LOGIC;
+  m_axis_result_tready   => '1',         -- m_axis_result_tready : in STD_LOGIC;
+  m_axis_result_tdata    => ad_data         -- m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
+  );
 
 
-  port_1_u3_rdy <= '0';
-  port_2_u3_rdy <= '0';
-  ad_data <= (others => '0');
-  ad_data_valid <= '0';
+  --port_1_u3_rdy <= '0';
+  --port_2_u3_rdy <= '0';
+  --ad_data <= (others => '0');
+  --ad_data_valid <= '0';
   
   
---U4: entity xil_defaultlib.fp_mult -- B(Im)*C(Re)
---  PORT MAP ( 
---  aclk                   => clk_i,    --- aclk : in STD_LOGIC;
---  aresetn                => not(rst_i),
---  s_axis_a_tvalid        => port_1_valid_in_i,         -- s_axis_a_tvalid : in STD_LOGIC;
---  s_axis_a_tready        => port_1_u4_rdy,         -- s_axis_a_tready : out STD_LOGIC;
---  s_axis_a_tdata         => port_1_data_in_i(71 downto 40),         -- s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
---  s_axis_b_tvalid        => port_2_valid_in_i,         -- s_axis_b_tvalid : in STD_LOGIC;
---  s_axis_b_tready        => port_2_u4_rdy,         -- s_axis_b_tready : out STD_LOGIC;
---  s_axis_b_tdata         => port_2_data_in_i(31 downto 0),         -- s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
---  m_axis_result_tvalid   => bc_data_valid,         -- m_axis_result_tvalid : out STD_LOGIC;
---  m_axis_result_tready   => '1',         -- m_axis_result_tready : in STD_LOGIC;
---  m_axis_result_tdata    => bc_data         -- m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
---  ); 
+U4: entity work.fp_mult -- B(Im)*C(Re)
+  PORT MAP ( 
+  aclk                   => clk_i,    --- aclk : in STD_LOGIC;
+  aresetn                => not(rst_i),
+  s_axis_a_tvalid        => port_1_valid_in_i,         -- s_axis_a_tvalid : in STD_LOGIC;
+  s_axis_a_tready        => port_1_u4_rdy,         -- s_axis_a_tready : out STD_LOGIC;
+  s_axis_a_tdata         => port_1_data_in_i(71 downto 40),         -- s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+  s_axis_b_tvalid        => port_2_valid_in_i,         -- s_axis_b_tvalid : in STD_LOGIC;
+  s_axis_b_tready        => port_2_u4_rdy,         -- s_axis_b_tready : out STD_LOGIC;
+  s_axis_b_tdata         => port_2_data_in_i(31 downto 0),         -- s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+  m_axis_result_tvalid   => bc_data_valid,         -- m_axis_result_tvalid : out STD_LOGIC;
+  m_axis_result_tready   => '1',         -- m_axis_result_tready : in STD_LOGIC;
+  m_axis_result_tdata    => bc_data         -- m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
+  ); 
 
-  port_1_u4_rdy <= '0';
-  port_2_u4_rdy <= '0';
-  bc_data <= (others => '0');
-  bc_data_valid <= '0';                                       
+  --port_1_u4_rdy <= '0';
+  --port_2_u4_rdy <= '0';
+  --bc_data <= (others => '0');
+  --bc_data_valid <= '0';                                       
 
  -----------------------------------------	                                         
  -- (AC - BD ) Re
  -----------------------------------------.	
 
- --U5: entity xil_defaultlib.fp_sub
- -- PORT MAP ( 
- --  aclk                   => clk_i, --: in STD_LOGIC;
- --  s_axis_a_tvalid        => sub_re_input_valid_r,--s_axis_a_tvalid : in STD_LOGIC;
- --  s_axis_a_tready        => port_1_u5_rdy,--s_axis_a_tready : out STD_LOGIC;
- --  s_axis_a_tdata         => ac_data,--s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
- --  s_axis_b_tvalid        => sub_re_input_valid_r,--s_axis_b_tvalid : in STD_LOGIC;
- --  s_axis_b_tready        => port_2_u5_rdy,--s_axis_b_tready : out STD_LOGIC;
- --  s_axis_b_tdata         => bd_data,--s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
- --  m_axis_result_tvalid   => ac_minus_bd_valid_d,--m_axis_result_tvalid : out STD_LOGIC;
- --  m_axis_result_tready   => '1',--m_axis_result_tready : in STD_LOGIC;
- --  m_axis_result_tdata    => ac_minus_bd_data_d--m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
- -- ); 
+ U5: entity work.fp_sub
+  PORT MAP ( 
+   aclk                   => clk_i, --: in STD_LOGIC;
+   s_axis_a_tvalid        => sub_re_input_valid_r,--s_axis_a_tvalid : in STD_LOGIC;
+   s_axis_a_tready        => port_1_u5_rdy,--s_axis_a_tready : out STD_LOGIC;
+   s_axis_a_tdata         => ac_data,--s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+   s_axis_b_tvalid        => sub_re_input_valid_r,--s_axis_b_tvalid : in STD_LOGIC;
+   s_axis_b_tready        => port_2_u5_rdy,--s_axis_b_tready : out STD_LOGIC;
+   s_axis_b_tdata         => bd_data,--s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+   m_axis_result_tvalid   => ac_minus_bd_valid_d,--m_axis_result_tvalid : out STD_LOGIC;
+   m_axis_result_tready   => '1',--m_axis_result_tready : in STD_LOGIC;
+   m_axis_result_tdata    => ac_minus_bd_data_d--m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
+  ); 
  
   
-  port_1_u5_rdy <= '0';
-  port_2_u5_rdy <= '0';
-  ac_minus_bd_data_d <= (others => '0');
-  ac_minus_bd_valid_d <= '0';  
+  --port_1_u5_rdy <= '0';
+  --port_2_u5_rdy <= '0';
+  --ac_minus_bd_data_d <= (others => '0');
+  --ac_minus_bd_valid_d <= '0';  
   
  -----------------------------------------	                                         
  -- (AD + BC ) Im
  -----------------------------------------
  
- --U6: entity xil_defaultlib.fp_add
- -- PORT MAP ( 
- --  aclk                   => clk_i, --: in STD_LOGIC;
- --  s_axis_a_tvalid        => add_im_input_valid_r,--s_axis_a_tvalid : in STD_LOGIC;
- --  s_axis_a_tready        => port_1_u6_rdy,--s_axis_a_tready : out STD_LOGIC;
- --  s_axis_a_tdata         => ad_data,--s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
- --  s_axis_b_tvalid        => add_im_input_valid_r,--s_axis_b_tvalid : in STD_LOGIC;
- --  s_axis_b_tready        => port_2_u6_rdy,--s_axis_b_tready : out STD_LOGIC;
- --  s_axis_b_tdata         => bc_data,--s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
- --  m_axis_result_tvalid   => ad_plus_bc_valid_d,--m_axis_result_tvalid : out STD_LOGIC;
- --  m_axis_result_tready   => '1',--m_axis_result_tready : in STD_LOGIC;
- --  m_axis_result_tdata    => ad_plus_bc_data_d--m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
- -- ); 
+ U6: entity work.fp_add
+  PORT MAP ( 
+   aclk                   => clk_i, --: in STD_LOGIC;
+   s_axis_a_tvalid        => add_im_input_valid_r,--s_axis_a_tvalid : in STD_LOGIC;
+   s_axis_a_tready        => port_1_u6_rdy,--s_axis_a_tready : out STD_LOGIC;
+   s_axis_a_tdata         => ad_data,--s_axis_a_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+   s_axis_b_tvalid        => add_im_input_valid_r,--s_axis_b_tvalid : in STD_LOGIC;
+   s_axis_b_tready        => port_2_u6_rdy,--s_axis_b_tready : out STD_LOGIC;
+   s_axis_b_tdata         => bc_data,--s_axis_b_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+   m_axis_result_tvalid   => ad_plus_bc_valid_d,--m_axis_result_tvalid : out STD_LOGIC;
+   m_axis_result_tready   => '1',--m_axis_result_tready : in STD_LOGIC;
+   m_axis_result_tdata    => ad_plus_bc_data_d--m_axis_result_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 )
+  ); 
   
   
-  port_1_u6_rdy <= '0';
-  port_2_u6_rdy <= '0';
-  ad_plus_bc_data_d<= (others => '0');
-  ad_plus_bc_valid_d <= '0'; 
+  --port_1_u6_rdy <= '0';
+  --port_2_u6_rdy <= '0';
+  --ad_plus_bc_data_d<= (others => '0');
+  --ad_plus_bc_valid_d <= '0'; 
   
   
   sub_re_input_valid_d <= ac_data_valid and bd_data_valid;
