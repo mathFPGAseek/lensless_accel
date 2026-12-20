@@ -249,145 +249,59 @@ set_property -dict {
 # IP 8:  floating_point_add_LL_0  
 # ============================================================
 
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_add
 
-###create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_add
-###
-###set_property -dict {
-###  
-###   CONFIG.ACLK_INTF.FREQ_HZ  {10000000}
-###   CONFIG.ACLK_INTF.INSERT_VIP  {0}
-###   CONFIG.ARESETN_INTF.INSERT_VIP  {0}
-###   CONFIG.A_Precision_Type  {Single}
-###   CONFIG.A_TUSER_Width  {1}
-###   CONFIG.Add_Sub_Value  {Add}
-###   CONFIG.Axi_Optimize_Goal  {Resources}
-###   CONFIG.B_TUSER_Width  {1}
-###   CONFIG.C_A_Exponent_Width  {8}
-###   CONFIG.C_A_Fraction_Width  {24}
-###   CONFIG.C_Accum_Input_Msb  {32}
-###   CONFIG.C_Accum_Lsb  {-31}
-###   CONFIG.C_Accum_Msb  {32}
-###   CONFIG.C_BRAM_Usage  {No_Usage}
-###   CONFIG.C_Compare_Operation  {Programmable}
-###   CONFIG.C_Has_ACCUM_INPUT_OVERFLOW  {false}
-###   CONFIG.C_Has_ACCUM_OVERFLOW  {false}
-###   CONFIG.C_Has_DIVIDE_BY_ZERO  {false}
-###   CONFIG.C_Has_INVALID_OP  {false}
-###   CONFIG.C_Has_OVERFLOW  {false}
-###   CONFIG.C_Has_UNDERFLOW  {false}
-###   CONFIG.C_Latency  {12}
-###   CONFIG.C_Mult_Usage  {Full_Usage}
-###   CONFIG.C_Optimization  {Speed_Optimized}
-###   CONFIG.C_Rate  {1}
-###   CONFIG.C_Result_Exponent_Width  {8}
-###   CONFIG.C_Result_Fraction_Width  {24}
-###   CONFIG.C_TUSER_Width  {1}
-###   CONFIG.Flow_Control  {Blocking}
-###   CONFIG.Has_ACLKEN  {false}
-###   CONFIG.Has_ARESETn  {false}
-###   CONFIG.Has_A_TLAST  {false}
-###   CONFIG.Has_A_TUSER  {false}
-###   CONFIG.Has_B_TLAST  {false}
-###   CONFIG.Has_B_TUSER  {false}
-###   CONFIG.Has_C_TLAST  {false}
-###   CONFIG.Has_C_TUSER  {false}
-###   CONFIG.Has_OPERATION_TLAST  {false}
-###   CONFIG.Has_OPERATION_TUSER  {false}
-###   CONFIG.Has_RESULT_TREADY  {true}
-###   CONFIG.M_AXIS_RESULT.INSERT_VIP  {0}
-###   CONFIG.Maximum_Latency  {true}
-###   CONFIG.OPERATION_TUSER_Width  {1}
-###   CONFIG.Operation_Type  {Add_Subtract}
-###   CONFIG.RESULT_TLAST_Behv  {Null}
-###   CONFIG.Result_Precision_Type  {Single}
-###   CONFIG.S_AXIS_A.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_B.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_C.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_OPERATION.INSERT_VIP  {0}
-### } [get_ips fp_add ]   
-###   
+set_property -dict {
+   CONFIG.Operation_Type         {Add_Subtract}
+   CONFIG.Add_Sub_Value          {Add}
+   CONFIG.A_Precision_Type       {Single}
+   CONFIG.Result_Precision_Type  {Single}
+   CONFIG.C_Mult_Usage           {Full_Usage}
+   CONFIG.C_Optimization         {Speed_Optimized}
+   CONFIG.Flow_Control           {Blocking}
+   CONFIG.Has_ARESETn            {false}
+   CONFIG.Has_RESULT_TREADY      {true}
+   CONFIG.Maximum_Latency        {true}
+   CONFIG.C_Latency              {12}
+} [get_ips fp_add]
 #### ============================================================
 #### IP 9:  floating_point_mult_REGEN_LL_0  
 #### ============================================================
-###
-###create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_mult
-###
-###set_property -dict {  
-###   
-###   CONFIG.A_Precision_Type  {Single}   
-###   CONFIG.C_Latency  {9}
-###   CONFIG.C_Mult_Usage  {Full_Usage}
-###   CONFIG.C_Optimization  {Speed_Optimized}  
-###   CONFIG.Flow_Control  {Blocking}
-###   CONFIG.Has_ACLKEN  {false}
-###   CONFIG.Has_ARESETn  {true}  
-###   CONFIG.Has_RESULT_TREADY  {true}   
-###   CONFIG.Maximum_Latency  {true}   
-###   CONFIG.Operation_Type  {Multiply}   
-###   CONFIG.Result_Precision_Type  {Single}  
-###} [get_ips fp_mult ]
-###
+
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_mult
+
+set_property -dict {     
+   CONFIG.A_Precision_Type  {Single}   
+   CONFIG.C_Latency  {9}
+   CONFIG.C_Mult_Usage  {Full_Usage}
+   CONFIG.C_Optimization  {Speed_Optimized}  
+   CONFIG.Flow_Control  {Blocking}
+   CONFIG.Has_ACLKEN  {false}
+   CONFIG.Has_ARESETn  {true}  
+   CONFIG.Has_RESULT_TREADY  {true}   
+   CONFIG.Maximum_Latency  {true}   
+   CONFIG.Operation_Type  {Multiply}   
+   CONFIG.Result_Precision_Type  {Single}  
+} [get_ips fp_mult ]
 #### ============================================================
 #### IP 10: floating_point_sub_LL_0 
 #### ============================================================
-###
-###
-###create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_sub
-###
-###set_property -dict {
-###  
-###   CONFIG.ACLK_INTF.FREQ_HZ  {10000000}
-###   CONFIG.ACLK_INTF.INSERT_VIP  {0}
-###   CONFIG.ARESETN_INTF.INSERT_VIP  {0}
-###   CONFIG.A_Precision_Type  {Single}
-###   CONFIG.A_TUSER_Width  {1}
-###   CONFIG.Add_Sub_Value  {Subtract}
-###   CONFIG.Axi_Optimize_Goal  {Resources}
-###   CONFIG.B_TUSER_Width  {1}
-###   CONFIG.C_A_Exponent_Width  {8}
-###   CONFIG.C_A_Fraction_Width  {24}
-###   CONFIG.C_Accum_Input_Msb  {32}
-###   CONFIG.C_Accum_Lsb  {-31}
-###   CONFIG.C_Accum_Msb  {32}
-###   CONFIG.C_BRAM_Usage  {No_Usage}
-###   CONFIG.C_Compare_Operation  {Programmable}
-###   CONFIG.C_Has_ACCUM_INPUT_OVERFLOW  {false}
-###   CONFIG.C_Has_ACCUM_OVERFLOW  {false}
-###   CONFIG.C_Has_DIVIDE_BY_ZERO  {false}
-###   CONFIG.C_Has_INVALID_OP  {false}
-###   CONFIG.C_Has_OVERFLOW  {false}
-###   CONFIG.C_Has_UNDERFLOW  {false}
-###   CONFIG.C_Latency  {12}
-###   CONFIG.C_Mult_Usage  {Full_Usage}
-###   CONFIG.C_Optimization  {Speed_Optimized}
-###   CONFIG.C_Rate  {1}
-###   CONFIG.C_Result_Exponent_Width  {8}
-###   CONFIG.C_Result_Fraction_Width  {24}
-###   CONFIG.C_TUSER_Width  {1}
-###   CONFIG.Flow_Control  {Blocking}
-###   CONFIG.Has_ACLKEN  {false}
-###   CONFIG.Has_ARESETn  {false}
-###   CONFIG.Has_A_TLAST  {false}
-###   CONFIG.Has_A_TUSER  {false}
-###   CONFIG.Has_B_TLAST  {false}
-###   CONFIG.Has_B_TUSER  {false}
-###   CONFIG.Has_C_TLAST  {false}
-###   CONFIG.Has_C_TUSER  {false}
-###   CONFIG.Has_OPERATION_TLAST  {false}
-###   CONFIG.Has_OPERATION_TUSER  {false}
-###   CONFIG.Has_RESULT_TREADY  {true}
-###   CONFIG.M_AXIS_RESULT.INSERT_VIP  {0}
-###   CONFIG.Maximum_Latency  {true}
-###   CONFIG.OPERATION_TUSER_Width  {1}
-###   CONFIG.Operation_Type  {Add_Subtract}
-###   CONFIG.RESULT_TLAST_Behv  {Null}
-###   CONFIG.Result_Precision_Type  {Single}
-###   CONFIG.S_AXIS_A.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_B.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_C.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_OPERATION.INSERT_VIP  {0}
-###} [get_ips fp_sub ]   
-###
+
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_sub
+
+set_property -dict {
+   CONFIG.Operation_Type         {Add_Subtract}
+   CONFIG.Add_Sub_Value          {Subtract}
+   CONFIG.A_Precision_Type       {Single}
+   CONFIG.Result_Precision_Type  {Single}
+   CONFIG.C_Mult_Usage           {Full_Usage}
+   CONFIG.C_Optimization         {Speed_Optimized}
+   CONFIG.Flow_Control           {Blocking}
+   CONFIG.Has_ARESETn            {false}
+   CONFIG.Has_RESULT_TREADY      {true}
+   CONFIG.Maximum_Latency        {true}
+   CONFIG.C_Latency              {12}
+} [get_ips fp_sub]
 # ============================================================
 # IP 11: xfft_LL_1
 # ============================================================

@@ -472,29 +472,6 @@ Step #9.
      
 Step #10.
      Launch Implementation ( from radial button or prompt after synthesis)
-     
-#------------------------------------------------------------------------------
-# IMPORTANT SIM & SIM Notes
-#------------------------------------------------------------------------------
-
-Simulation & Verification with Matlab
-	- Use a Sim Top
-	- Use Memory w/Verification code
-	- " NO writes to Memory from AXI"
-	
-
-Synthesis ONLY
-  - No Sim Top
-  - Use Memory wo/Verification code
-  
-  
-Simulation of Synthesis(Memory wo/Verification code)
-
-	- Use a Sim Top
-	- Use Memory wo/Verification code
-	- " Write and Read from Memory from AXI"
-
-
 
 
 

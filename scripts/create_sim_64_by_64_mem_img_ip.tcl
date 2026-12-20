@@ -249,145 +249,59 @@ set_property -dict {
 # IP 8:  floating_point_add_LL_0  
 # ============================================================
 
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_add
 
-###create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_add
-###
-###set_property -dict {
-###  
-###   CONFIG.ACLK_INTF.FREQ_HZ  {10000000}
-###   CONFIG.ACLK_INTF.INSERT_VIP  {0}
-###   CONFIG.ARESETN_INTF.INSERT_VIP  {0}
-###   CONFIG.A_Precision_Type  {Single}
-###   CONFIG.A_TUSER_Width  {1}
-###   CONFIG.Add_Sub_Value  {Add}
-###   CONFIG.Axi_Optimize_Goal  {Resources}
-###   CONFIG.B_TUSER_Width  {1}
-###   CONFIG.C_A_Exponent_Width  {8}
-###   CONFIG.C_A_Fraction_Width  {24}
-###   CONFIG.C_Accum_Input_Msb  {32}
-###   CONFIG.C_Accum_Lsb  {-31}
-###   CONFIG.C_Accum_Msb  {32}
-###   CONFIG.C_BRAM_Usage  {No_Usage}
-###   CONFIG.C_Compare_Operation  {Programmable}
-###   CONFIG.C_Has_ACCUM_INPUT_OVERFLOW  {false}
-###   CONFIG.C_Has_ACCUM_OVERFLOW  {false}
-###   CONFIG.C_Has_DIVIDE_BY_ZERO  {false}
-###   CONFIG.C_Has_INVALID_OP  {false}
-###   CONFIG.C_Has_OVERFLOW  {false}
-###   CONFIG.C_Has_UNDERFLOW  {false}
-###   CONFIG.C_Latency  {12}
-###   CONFIG.C_Mult_Usage  {Full_Usage}
-###   CONFIG.C_Optimization  {Speed_Optimized}
-###   CONFIG.C_Rate  {1}
-###   CONFIG.C_Result_Exponent_Width  {8}
-###   CONFIG.C_Result_Fraction_Width  {24}
-###   CONFIG.C_TUSER_Width  {1}
-###   CONFIG.Flow_Control  {Blocking}
-###   CONFIG.Has_ACLKEN  {false}
-###   CONFIG.Has_ARESETn  {false}
-###   CONFIG.Has_A_TLAST  {false}
-###   CONFIG.Has_A_TUSER  {false}
-###   CONFIG.Has_B_TLAST  {false}
-###   CONFIG.Has_B_TUSER  {false}
-###   CONFIG.Has_C_TLAST  {false}
-###   CONFIG.Has_C_TUSER  {false}
-###   CONFIG.Has_OPERATION_TLAST  {false}
-###   CONFIG.Has_OPERATION_TUSER  {false}
-###   CONFIG.Has_RESULT_TREADY  {true}
-###   CONFIG.M_AXIS_RESULT.INSERT_VIP  {0}
-###   CONFIG.Maximum_Latency  {true}
-###   CONFIG.OPERATION_TUSER_Width  {1}
-###   CONFIG.Operation_Type  {Add_Subtract}
-###   CONFIG.RESULT_TLAST_Behv  {Null}
-###   CONFIG.Result_Precision_Type  {Single}
-###   CONFIG.S_AXIS_A.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_B.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_C.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_OPERATION.INSERT_VIP  {0}
-### } [get_ips fp_add ]   
-###   
+set_property -dict {
+   CONFIG.Operation_Type         {Add_Subtract}
+   CONFIG.Add_Sub_Value          {Add}
+   CONFIG.A_Precision_Type       {Single}
+   CONFIG.Result_Precision_Type  {Single}
+   CONFIG.C_Mult_Usage           {Full_Usage}
+   CONFIG.C_Optimization         {Speed_Optimized}
+   CONFIG.Flow_Control           {Blocking}
+   CONFIG.Has_ARESETn            {false}
+   CONFIG.Has_RESULT_TREADY      {true}
+   CONFIG.Maximum_Latency        {true}
+   CONFIG.C_Latency              {12}
+} [get_ips fp_add]
 #### ============================================================
 #### IP 9:  floating_point_mult_REGEN_LL_0  
 #### ============================================================
-###
-###create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_mult
-###
-###set_property -dict {  
-###   
-###   CONFIG.A_Precision_Type  {Single}   
-###   CONFIG.C_Latency  {9}
-###   CONFIG.C_Mult_Usage  {Full_Usage}
-###   CONFIG.C_Optimization  {Speed_Optimized}  
-###   CONFIG.Flow_Control  {Blocking}
-###   CONFIG.Has_ACLKEN  {false}
-###   CONFIG.Has_ARESETn  {true}  
-###   CONFIG.Has_RESULT_TREADY  {true}   
-###   CONFIG.Maximum_Latency  {true}   
-###   CONFIG.Operation_Type  {Multiply}   
-###   CONFIG.Result_Precision_Type  {Single}  
-###} [get_ips fp_mult ]
-###
+
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_mult
+
+set_property -dict {     
+   CONFIG.A_Precision_Type  {Single}   
+   CONFIG.C_Latency  {9}
+   CONFIG.C_Mult_Usage  {Full_Usage}
+   CONFIG.C_Optimization  {Speed_Optimized}  
+   CONFIG.Flow_Control  {Blocking}
+   CONFIG.Has_ACLKEN  {false}
+   CONFIG.Has_ARESETn  {true}  
+   CONFIG.Has_RESULT_TREADY  {true}   
+   CONFIG.Maximum_Latency  {true}   
+   CONFIG.Operation_Type  {Multiply}   
+   CONFIG.Result_Precision_Type  {Single}  
+} [get_ips fp_mult ]
 #### ============================================================
 #### IP 10: floating_point_sub_LL_0 
 #### ============================================================
-###
-###
-###create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_sub
-###
-###set_property -dict {
-###  
-###   CONFIG.ACLK_INTF.FREQ_HZ  {10000000}
-###   CONFIG.ACLK_INTF.INSERT_VIP  {0}
-###   CONFIG.ARESETN_INTF.INSERT_VIP  {0}
-###   CONFIG.A_Precision_Type  {Single}
-###   CONFIG.A_TUSER_Width  {1}
-###   CONFIG.Add_Sub_Value  {Subtract}
-###   CONFIG.Axi_Optimize_Goal  {Resources}
-###   CONFIG.B_TUSER_Width  {1}
-###   CONFIG.C_A_Exponent_Width  {8}
-###   CONFIG.C_A_Fraction_Width  {24}
-###   CONFIG.C_Accum_Input_Msb  {32}
-###   CONFIG.C_Accum_Lsb  {-31}
-###   CONFIG.C_Accum_Msb  {32}
-###   CONFIG.C_BRAM_Usage  {No_Usage}
-###   CONFIG.C_Compare_Operation  {Programmable}
-###   CONFIG.C_Has_ACCUM_INPUT_OVERFLOW  {false}
-###   CONFIG.C_Has_ACCUM_OVERFLOW  {false}
-###   CONFIG.C_Has_DIVIDE_BY_ZERO  {false}
-###   CONFIG.C_Has_INVALID_OP  {false}
-###   CONFIG.C_Has_OVERFLOW  {false}
-###   CONFIG.C_Has_UNDERFLOW  {false}
-###   CONFIG.C_Latency  {12}
-###   CONFIG.C_Mult_Usage  {Full_Usage}
-###   CONFIG.C_Optimization  {Speed_Optimized}
-###   CONFIG.C_Rate  {1}
-###   CONFIG.C_Result_Exponent_Width  {8}
-###   CONFIG.C_Result_Fraction_Width  {24}
-###   CONFIG.C_TUSER_Width  {1}
-###   CONFIG.Flow_Control  {Blocking}
-###   CONFIG.Has_ACLKEN  {false}
-###   CONFIG.Has_ARESETn  {false}
-###   CONFIG.Has_A_TLAST  {false}
-###   CONFIG.Has_A_TUSER  {false}
-###   CONFIG.Has_B_TLAST  {false}
-###   CONFIG.Has_B_TUSER  {false}
-###   CONFIG.Has_C_TLAST  {false}
-###   CONFIG.Has_C_TUSER  {false}
-###   CONFIG.Has_OPERATION_TLAST  {false}
-###   CONFIG.Has_OPERATION_TUSER  {false}
-###   CONFIG.Has_RESULT_TREADY  {true}
-###   CONFIG.M_AXIS_RESULT.INSERT_VIP  {0}
-###   CONFIG.Maximum_Latency  {true}
-###   CONFIG.OPERATION_TUSER_Width  {1}
-###   CONFIG.Operation_Type  {Add_Subtract}
-###   CONFIG.RESULT_TLAST_Behv  {Null}
-###   CONFIG.Result_Precision_Type  {Single}
-###   CONFIG.S_AXIS_A.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_B.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_C.INSERT_VIP  {0}
-###   CONFIG.S_AXIS_OPERATION.INSERT_VIP  {0}
-###} [get_ips fp_sub ]   
-###
+
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_sub
+
+set_property -dict {
+   CONFIG.Operation_Type         {Add_Subtract}
+   CONFIG.Add_Sub_Value          {Subtract}
+   CONFIG.A_Precision_Type       {Single}
+   CONFIG.Result_Precision_Type  {Single}
+   CONFIG.C_Mult_Usage           {Full_Usage}
+   CONFIG.C_Optimization         {Speed_Optimized}
+   CONFIG.Flow_Control           {Blocking}
+   CONFIG.Has_ARESETn            {false}
+   CONFIG.Has_RESULT_TREADY      {true}
+   CONFIG.Maximum_Latency        {true}
+   CONFIG.C_Latency              {12}
+} [get_ips fp_sub]
 # ============================================================
 # IP 11: xfft_LL_1
 # ============================================================
@@ -427,18 +341,139 @@ puts "Project part:"
 puts [get_property PART [current_project]]
 
 # ============================================================
+# IP 12:  PS FIFO
+# ============================================================
+create_ip -name fifo_generator -vendor xilinx.com -library ip \
+    -version 13.2 -module_name fifo_256
+
+set_property -dict {
+    CONFIG.Interface_Type       {Native}
+    CONFIG.Fifo_Implementation  {Common_Clock_Block_RAM}
+    CONFIG.Input_Data_Width     {16}
+    CONFIG.Input_Depth          {256}
+    CONFIG.Almost_Full_Flag     {false}
+    CONFIG.Almost_Empty_Flag    {false}
+    CONFIG.Overflow_Flag        {false}
+    CONFIG.Underflow_Flag       {false}
+    CONFIG.Valid_Flag           {false}
+    CONFIG.Write_Acknowledge_Flag {false}
+} [get_ips fifo_256]
+
+# ============================================================
+# IP 13:  blk_mem_image_gen_LL_0
+# ============================================================
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem2_img
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem2_img]
+
+# ============================================================
+# IP 14: mem1_test_fwd_fft2d_src_image
+# ============================================================
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem1_test_fwd_fft2d_src_image
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem1_test_fwd_fft2d_src_image]
+
+
+# ============================================================
+# IP 15: mem2_test_h_src_image
+# ============================================================ 
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem2_test_h_src_image
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem2_test_h_src_image]
+
+
+# ============================================================
+# IP 16: mem_h_src_image
+# ============================================================ 
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem_h_src_image
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem_h_src_image]
+
+# ============================================================
 # COE FILES
 # ============================================================
 #
-# IP 3:  blk_mem_32bit_gen_REGEN_LL_0:
-# CONFIG.Coe_File {../../coe/point_source_vectors.coe}
+# IP 3:  blk_mem_32bit_gen_REGEN_LL_0: -module_name mem_init
+# CONFIG.Coe_File {../../coe/point_source_vectors_64_by_64.coe}
 #
-# IP 6:  blk_rd_addr_mem_gen_no_reg_REGEN_LL_0
-# CONFIG.Coe_File {../../coe/read_addr_vectors.coe}
+# IP 6:  blk_rd_addr_mem_gen_no_reg_REGEN_LL_0: -module_name mem_rd_addr
+# CONFIG.Coe_File {../../coe/read_addr_vectors_64_by_64.coe}
 #
-# IP 7:  blk_wr_addr_mem_gen_no_reg_REGEN_LL_0
+# IP 7:  blk_wr_addr_mem_gen_no_reg_REGEN_LL_0: -module_name mem_wr_addr
+# CONFIG.Coe_File {../../coe/wr_addr_vectors_64_by_64.coe}
+# 
+# IP 14: -module_name  mem1_test_fwd_fft2d_src_image
+# CONFIG.Coe_File {../../coe/point_source_vectors_64_by_64.coe}
 #
+# IP 15: -module_name mem2_test_h_src_Image
+# CONFIG.Coe_File {../../coe/point_h_src_data_64_by_64.coe}
+#
+# IP 16: -module_name mem_h_src_Image
+# CONFIG.Coe_File {../../coe/point_h_src_2_data_64_by_64.coe}
+ 
 
+
+# IP 3 memory content initialization
 set ip_obj [get_ips mem_init]
 set coe_file [file normalize [file join $coe_dir "point_source_vectors_64_by_64.coe"]]
 
@@ -456,6 +491,8 @@ set_property -dict [list \
 
 
 
+
+# IP 6 memory content initialization
 set ip_obj [get_ips mem_rd_addr]
 set coe_file [file normalize [ file join $coe_dir "read_addr_vectors_64_by_64.coe"]]
 
@@ -472,6 +509,8 @@ set_property -dict [list \
 ] $ip_obj
 
 
+
+# IP 7 memory content initialization
 set ip_obj [get_ips mem_wr_addr]
 set coe_file [file normalize [ file join $coe_dir "wr_addr_vectors_64_by_64.coe"]]
 
@@ -488,7 +527,58 @@ set_property -dict [list \
 ] $ip_obj
 
 
-foreach ip_name {mem_init mem_rd_addr mem_wr_addr } {
+
+# IP 14 memory content initialization
+set ip_obj [get_ips mem1_test_fwd_fft2d_src_image]
+set coe_file [file normalize [ file join $coe_dir "point_source_vectors_64_by_64.coe"]]
+
+puts "Setting COE file for IP :  $ip_obj"
+puts "COE_file path : $coe_file"
+
+if {![file exists $coe_file]} {
+   error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+# IP 15 memory content initialization
+set ip_obj [get_ips mem2_test_h_src_image]
+set coe_file [file normalize [ file join $coe_dir "point_h_src_data_64_by_64.coe"]]
+
+puts "Setting COE file for IP :  $ip_obj"
+puts "COE_file path : $coe_file"
+
+if {![file exists $coe_file]} {
+   error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+# IP 16 memory content initialization
+set ip_obj [get_ips mem_h_src_image]
+set coe_file [file normalize [ file join $coe_dir "point_h_src_2_data_64_by_64.coe"]]
+
+puts "Setting COE file for IP :  $ip_obj"
+puts "COE_file path : $coe_file"
+
+if {![file exists $coe_file]} {
+   error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+
+
+foreach ip_name {mem_init mem_rd_addr mem_wr_addr mem1_test_fwd_fft2d_src_image  mem2_test_h_src_image mem_h_src_image} {
     set ip_obj [get_ips $ip_name]
 
     puts "--------------------------------"

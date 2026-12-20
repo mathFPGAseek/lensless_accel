@@ -1343,7 +1343,7 @@ begin
   
   -----------------------------------------
   -- Muxes to Test Transpose mem_intf with h image
-  -----------------------------------------	
+  -----------------------------------------	.
   mux_data_to_test_transpose_mem_2_h_image_pt_00b : process(    master_mode_int,
     	                                   sram_t2_mem_en_int_mux_select_r,
     	                                   sram_t2_mem_wr_en_vec_int_mux_select_r)
@@ -1357,6 +1357,10 @@ begin
     			enable_test_sram_t2_mem_wr_en_vec_int_mux_select <= (others => '0');
     	
     		when "00001" => -- 2d fft
+    			enable_test_sram_t2_mem_en_int_mux_select 	<= '0';
+    			enable_test_sram_t2_mem_wr_en_vec_int_mux_select <= (others => '0');
+    			
+    	 when "00011" => -- h proc
     			enable_test_sram_t2_mem_en_int_mux_select 	<= sram_t2_mem_en_int_mux_select_r;
     			enable_test_sram_t2_mem_wr_en_vec_int_mux_select <= sram_t2_mem_wr_en_vec_int_mux_select_r; 
     		
@@ -1441,9 +1445,9 @@ begin
   -----------------------------------------	
   
   mux_addr_and_control_to_mem_h_p20 : process(    master_mode_int,
-    	                                   sram_t1_mem_en_int_mux_select_r,
-    	                                   sram_t1_mem_wr_en_vec_int_mux_select_r,
-    	                                   sram_t1_mem_addr_int_mux_select)
+    	                                   sram_t2_mem_en_int_mux_select_r,
+    	                                   sram_t2_mem_wr_en_vec_int_mux_select_r,
+    	                                   sram_t2_mem_addr_int_mux_select)
     
     begin 
     	
@@ -1460,9 +1464,9 @@ begin
     			sram_h_mem_addr_int_mux_select <= ( others => '0');
     			
     	 when "00011" => -- h
-    			sram_h_mem_en_int_mux_select 	<= sram_t1_mem_en_int_mux_select_r;
-    			sram_h_mem_wr_en_vec_int_mux_select <= sram_t1_mem_wr_en_vec_int_mux_select_r;
-    			sram_h_mem_addr_int_mux_select <= sram_t1_mem_addr_int_mux_select;
+    			sram_h_mem_en_int_mux_select 	<= sram_t2_mem_en_int_mux_select_r;
+    			sram_h_mem_wr_en_vec_int_mux_select <= sram_t2_mem_wr_en_vec_int_mux_select_r;
+    			sram_h_mem_addr_int_mux_select <= sram_t2_mem_addr_int_mux_select;
     		
     		when others =>
     			sram_h_mem_en_int_mux_select	<= '0';

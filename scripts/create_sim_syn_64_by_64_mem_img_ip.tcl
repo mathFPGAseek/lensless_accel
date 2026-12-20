@@ -1,0 +1,612 @@
+# create_all_ip_3.tcl
+
+# Directory structure:
+# root/
+#   build/
+#   scripts/
+#   ip_src/
+#   constraints/
+#   rtl_src/
+#   coe/
+
+set script_dir [file dirname [file normalize [info script]]]
+set root_dir   [file normalize [file join $script_dir ".."]]
+set coe_dir    [file join $root_dir "coe"]
+
+puts "script_dir = $script_dir"
+puts "root_dir   = $root_dir"
+puts "coe_dir    = $coe_dir"
+
+#set root_dir  "C:/fa_ll"
+#set test_dir  "$root_dir/build"
+#set proj_name "all_ip_test"
+#set part_name "xczu7ev-ffvc1156-2-e"
+
+#create_project $proj_name $test_dir -part $part_name -force
+
+
+# ============================================================
+# IP 1: add_counter_and_rom_for_rd_col_addr_LL
+# ============================================================
+
+create_ip -name c_addsub -vendor xilinx.com -library ip -version 12.0 -module_name add_cnt_rd
+
+set_property -dict {
+   CONFIG.A_Type {Unsigned}
+   CONFIG.A_Width {16}
+   CONFIG.Add_Mode {Add}
+   CONFIG.B_Type {Unsigned}
+   CONFIG.B_Width {16}
+   CONFIG.CE {true}
+   CONFIG.Implementation {Fabric}
+   CONFIG.Latency {1}
+   CONFIG.Latency_Configuration {Manual}
+   CONFIG.SCLR {true}
+   CONFIG.Out_Width {16}
+} [get_ips add_cnt_rd]
+
+# ============================================================
+# IP 2:  blk_dual_mem_gen_no_reg_LL_0
+# ============================================================
+
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem_buf
+
+set_property -dict {  
+   CONFIG.Algorithm {Minimum_Area}
+   CONFIG.Byte_Size {9}   
+   CONFIG.Enable_A {Use_ENA_Pin}
+   CONFIG.Enable_B {Use_ENB_Pin}  
+   CONFIG.Interface_Type {Native}
+   CONFIG.Load_Init_File {false}
+   CONFIG.Memory_Type {Simple_Dual_Port_RAM}
+   CONFIG.Operating_Mode_A {NO_CHANGE}
+   CONFIG.Operating_Mode_B {WRITE_FIRST}  
+   CONFIG.PRIM_type_to_Implement {BRAM}   
+   CONFIG.READ_LATENCY_A {1}
+   CONFIG.READ_LATENCY_B {1}  
+   CONFIG.Read_Width_A {80}
+   CONFIG.Read_Width_B {80}
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false}
+   CONFIG.Register_PortB_Output_of_Memory_Core {false}
+   CONFIG.Register_PortB_Output_of_Memory_Primitives {false}   
+   CONFIG.Use_Byte_Write_Enable {false}  
+   CONFIG.Write_Depth_A {64}
+   CONFIG.Write_Width_A {80}
+   CONFIG.Write_Width_B {80}  
+} [get_ips mem_buf]
+
+# ============================================================
+# IP 3:  blk_mem_32bit_gen_REGEN_LL_0
+# ============================================================
+ 
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem_init
+
+set_property -dict {
+   CONFIG.Algorithm  {Minimum_Area} 
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size  {9}  
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Interface_Type  {Native}
+   CONFIG.Memory_Type  {Single_Port_ROM}
+   CONFIG.Operating_Mode_A  {WRITE_FIRST}   
+   CONFIG.PRIM_type_to_Implement  {BRAM}  
+   CONFIG.Read_Width_A  {32} 
+   CONFIG.Register_PortA_Output_of_Memory_Core  {false}
+   CONFIG.Register_PortA_Output_of_Memory_Primitives  {true}  
+   CONFIG.Write_Depth_A  {4096}
+   CONFIG.Write_Width_A  {32} 
+} [get_ips mem_init]
+   
+# ============================================================
+# IP 4:  blk_mem_gen_h_psf_mem_LL_0
+# ============================================================
+###
+### 
+###create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem_h
+###
+###set_property -dict {
+###
+###   CONFIG.AXILITE_SLAVE_S_AXI.INSERT_VIP  {0}
+###   CONFIG.AXI_ID_Width  {4}
+###   CONFIG.AXI_SLAVE_S_AXI.INSERT_VIP  {0}
+###   CONFIG.AXI_Slave_Type  {Memory_Slave}
+###   CONFIG.AXI_Type  {AXI4_Full}
+###   CONFIG.Additional_Inputs_for_Power_Estimation  {false}
+###   CONFIG.Algorithm  {Minimum_Area}
+###   CONFIG.Assume_Synchronous_Clk  {false}
+###   CONFIG.Byte_Size  {9}
+###   CONFIG.CLK.ACLK.INSERT_VIP  {0}
+###   CONFIG.CTRL_ECC_ALGO  {NONE}
+###   CONFIG.Collision_Warnings  {ALL}
+###   CONFIG.Disable_Collision_Warnings  {false}
+###   CONFIG.Disable_Out_of_Range_Warnings  {false}
+###   CONFIG.ECC  {false}
+###   CONFIG.EN_DEEPSLEEP_PIN  {false}
+###   CONFIG.EN_ECC_PIPE  {false}
+###   CONFIG.EN_SAFETY_CKT  {false}
+###   CONFIG.EN_SHUTDOWN_PIN  {false}
+###   CONFIG.EN_SLEEP_PIN  {false}
+###   CONFIG.Enable_32bit_Address  {false}
+###   CONFIG.Enable_A  {Use_ENA_Pin}
+###   CONFIG.Enable_B  {Always_Enabled}
+###   CONFIG.Error_Injection_Type  {Single_Bit_Error_Injection}
+###   CONFIG.Fill_Remaining_Memory_Locations  {false}
+###   CONFIG.Interface_Type  {Native}
+###   CONFIG.Load_Init_File  {false}
+###   CONFIG.Memory_Type  {Single_Port_RAM}
+###   CONFIG.Operating_Mode_A  {WRITE_FIRST}
+###   CONFIG.Operating_Mode_B  {WRITE_FIRST}
+###   CONFIG.Output_Reset_Value_A  {0}
+###   CONFIG.Output_Reset_Value_B  {0}
+###   CONFIG.PRIM_type_to_Implement  {BRAM}
+###   CONFIG.Pipeline_Stages  {0}
+###   CONFIG.Port_A_Clock  {100}
+###   CONFIG.Port_A_Enable_Rate  {100}
+###   CONFIG.Port_A_Write_Rate  {50}
+###   CONFIG.Port_B_Clock  {0}
+###   CONFIG.Port_B_Enable_Rate  {0}
+###   CONFIG.Port_B_Write_Rate  {0}
+###   CONFIG.Primitive  {8kx2}
+###   CONFIG.RD_ADDR_CHNG_A  {false}
+###   CONFIG.RD_ADDR_CHNG_B  {false}
+###   CONFIG.READ_LATENCY_A  {1}
+###   CONFIG.READ_LATENCY_B  {1}
+###   CONFIG.RST.ARESETN.INSERT_VIP  {0}
+###   CONFIG.Read_Width_A  {80}
+###   CONFIG.Read_Width_B  {80}
+###   CONFIG.Register_PortA_Output_of_Memory_Core  {false}
+###   CONFIG.Register_PortA_Output_of_Memory_Primitives  {true}
+###   CONFIG.Register_PortB_Output_of_Memory_Core  {false}
+###   CONFIG.Register_PortB_Output_of_Memory_Primitives  {false}
+###   CONFIG.Remaining_Memory_Locations  {0}
+###   CONFIG.Reset_Memory_Latch_A  {false}
+###   CONFIG.Reset_Memory_Latch_B  {false}
+###   CONFIG.Reset_Priority_A  {CE}
+###   CONFIG.Reset_Priority_B  {CE}
+###   CONFIG.Reset_Type  {SYNC}
+###   CONFIG.Use_AXI_ID  {false}
+###   CONFIG.Use_Byte_Write_Enable  {false}
+###   CONFIG.Use_Error_Injection_Pins  {false}
+###   CONFIG.Use_REGCEA_Pin  {false}
+###   CONFIG.Use_REGCEB_Pin  {false}
+###   CONFIG.Use_RSTA_Pin  {false}
+###   CONFIG.Use_RSTB_Pin  {false}
+###   CONFIG.Write_Depth_A  {65536}
+###   CONFIG.Write_Width_A  {80}
+###   CONFIG.Write_Width_B  {80}
+###   CONFIG.ecctype  {No_ECC}
+###   CONFIG.register_porta_input_of_softecc  {false}
+###   CONFIG.register_portb_output_of_softecc  {false}
+###   CONFIG.softecc  {false}
+###   CONFIG.use_bram_block  {Stand_Alone}
+###} [get_ips mem_h]
+###
+
+# ============================================================
+# IP 5:  blk_mem_image_gen_LL_0
+# ============================================================
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem_img
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem_img]
+
+# ============================================================
+# IP 6:  blk_rd_addr_mem_gen_no_reg_REGEN_LL_0
+# ============================================================
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem_rd_addr
+
+set_property -dict {   
+   CONFIG.Algorithm  {Minimum_Area} 
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size  {9}  
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Interface_Type  {Native}
+   CONFIG.Memory_Type  {Single_Port_ROM}
+   CONFIG.Operating_Mode_A  {WRITE_FIRST}   
+   CONFIG.PRIM_type_to_Implement  {BRAM}  
+   CONFIG.Read_Width_A  {16} 
+   CONFIG.Register_PortA_Output_of_Memory_Core  {false}
+   CONFIG.Register_PortA_Output_of_Memory_Primitives  {false}  
+   CONFIG.Write_Depth_A  {64}
+   CONFIG.Write_Width_A  {16}   
+} [get_ips mem_rd_addr]   
+
+# ============================================================
+# IP 7:  blk_wr_addr_mem_gen_no_reg_REGEN_LL_0
+# ============================================================
+
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem_wr_addr
+
+set_property -dict {
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Interface_Type  {Native}
+   CONFIG.Memory_Type  {Single_Port_ROM}  
+   CONFIG.Read_Width_A  {8} 
+   CONFIG.Register_PortA_Output_of_Memory_Core  {false}
+   CONFIG.Register_PortA_Output_of_Memory_Primitives  {false}  
+   CONFIG.Write_Depth_A  {64}
+   CONFIG.Write_Width_A  {8} 
+} [get_ips mem_wr_addr ]    
+
+
+# ============================================================
+# IP 8:  floating_point_add_LL_0  
+# ============================================================
+
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_add
+
+set_property -dict {
+   CONFIG.Operation_Type         {Add_Subtract}
+   CONFIG.Add_Sub_Value          {Add}
+   CONFIG.A_Precision_Type       {Single}
+   CONFIG.Result_Precision_Type  {Single}
+   CONFIG.C_Mult_Usage           {Full_Usage}
+   CONFIG.C_Optimization         {Speed_Optimized}
+   CONFIG.Flow_Control           {Blocking}
+   CONFIG.Has_ARESETn            {false}
+   CONFIG.Has_RESULT_TREADY      {true}
+   CONFIG.Maximum_Latency        {true}
+   CONFIG.C_Latency              {12}
+} [get_ips fp_add]
+#### ============================================================
+#### IP 9:  floating_point_mult_REGEN_LL_0  
+#### ============================================================
+
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_mult
+
+set_property -dict {     
+   CONFIG.A_Precision_Type  {Single}   
+   CONFIG.C_Latency  {9}
+   CONFIG.C_Mult_Usage  {Full_Usage}
+   CONFIG.C_Optimization  {Speed_Optimized}  
+   CONFIG.Flow_Control  {Blocking}
+   CONFIG.Has_ACLKEN  {false}
+   CONFIG.Has_ARESETn  {true}  
+   CONFIG.Has_RESULT_TREADY  {true}   
+   CONFIG.Maximum_Latency  {true}   
+   CONFIG.Operation_Type  {Multiply}   
+   CONFIG.Result_Precision_Type  {Single}  
+} [get_ips fp_mult ]
+#### ============================================================
+#### IP 10: floating_point_sub_LL_0 
+#### ============================================================
+
+create_ip -name floating_point -vendor xilinx.com -library ip -version 7.1 -module_name fp_sub
+
+set_property -dict {
+   CONFIG.Operation_Type         {Add_Subtract}
+   CONFIG.Add_Sub_Value          {Subtract}
+   CONFIG.A_Precision_Type       {Single}
+   CONFIG.Result_Precision_Type  {Single}
+   CONFIG.C_Mult_Usage           {Full_Usage}
+   CONFIG.C_Optimization         {Speed_Optimized}
+   CONFIG.Flow_Control           {Blocking}
+   CONFIG.Has_ARESETn            {false}
+   CONFIG.Has_RESULT_TREADY      {true}
+   CONFIG.Maximum_Latency        {true}
+   CONFIG.C_Latency              {12}
+} [get_ips fp_sub]
+# ============================================================
+# IP 11: xfft_LL_1
+# ============================================================
+
+
+create_ip -name xfft -vendor xilinx.com -library ip -version 9.1 -module_name flt_fft_1
+
+set_property -dict {
+   
+   CONFIG.aclken  {false}
+   CONFIG.aresetn  {true}
+   CONFIG.butterfly_type  {use_luts}
+   CONFIG.channels  {1}
+   CONFIG.complex_mult_type  {use_mults_resources}
+   CONFIG.cyclic_prefix_insertion  {false}
+   CONFIG.data_format  {floating_point}
+   CONFIG.implementation_options  {pipelined_streaming_io}
+   CONFIG.input_width  {32}
+   CONFIG.memory_options_data  {block_ram}
+   CONFIG.memory_options_hybrid  {false}
+   CONFIG.memory_options_phase_factors  {block_ram}
+   CONFIG.memory_options_reorder  {block_ram}
+   CONFIG.number_of_stages_using_block_ram_for_data_and_phase_factors  {1}
+   CONFIG.output_ordering  {natural_order}
+   CONFIG.phase_factor_width  {24}
+   CONFIG.run_time_configurable_transform_length  {false}
+   CONFIG.target_clock_frequency  {300}
+   CONFIG.target_data_throughput  {50}
+   CONFIG.throttle_scheme  {nonrealtime}
+   CONFIG.transform_length  {64}
+   CONFIG.xk_index  {false}
+ } [get_ips flt_fft_1 ]
+
+
+
+puts "Project part:"
+puts [get_property PART [current_project]]
+
+# ============================================================
+# IP 12:  PS FIFO
+# ============================================================
+create_ip -name fifo_generator -vendor xilinx.com -library ip \
+    -version 13.2 -module_name fifo_256
+
+set_property -dict {
+    CONFIG.Interface_Type       {Native}
+    CONFIG.Fifo_Implementation  {Common_Clock_Block_RAM}
+    CONFIG.Input_Data_Width     {16}
+    CONFIG.Input_Depth          {256}
+    CONFIG.Almost_Full_Flag     {false}
+    CONFIG.Almost_Empty_Flag    {false}
+    CONFIG.Overflow_Flag        {false}
+    CONFIG.Underflow_Flag       {false}
+    CONFIG.Valid_Flag           {false}
+    CONFIG.Write_Acknowledge_Flag {false}
+} [get_ips fifo_256]
+
+# ============================================================
+# IP 13:  blk_mem_image_gen_LL_0
+# ============================================================
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem2_img
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem2_img]
+
+# ============================================================
+# IP 14: mem1_test_fwd_fft2d_src_image
+# ============================================================
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem1_test_fwd_fft2d_src_image
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem1_test_fwd_fft2d_src_image]
+
+
+# ============================================================
+# IP 15: mem2_test_h_src_image
+# ============================================================ 
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem2_test_h_src_image
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem2_test_h_src_image]
+
+
+# ============================================================
+# IP 16: mem_h_src_image
+# ============================================================ 
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -version 8.4 -module_name mem_h_src_image
+
+set_property -dict {
+   CONFIG.Enable_A  {Use_ENA_Pin}  
+   CONFIG.Load_Init_File  {false}
+   CONFIG.Memory_Type  {Single_Port_RAM}
+   CONFIG.Read_Width_A  {80}
+   CONFIG.Write_Width_A  {80} 
+   CONFIG.Write_Depth_A  {4096}   
+   CONFIG.Interface_Type {Native}  
+   CONFIG.PRIM_type_to_Implement {BRAM} 
+   CONFIG.Algorithm {Minimum_Area}    
+   CONFIG.Use_Byte_Write_Enable {false} 
+   CONFIG.Byte_Size {9} 
+   CONFIG.Operating_Mode_A {WRITE_FIRST} 
+   CONFIG.Register_PortA_Output_of_Memory_Primitives {false} 
+   CONFIG.Register_PortA_Output_of_Memory_Core {false}  
+} [get_ips mem_h_src_image]
+
+# ============================================================
+# COE FILES
+# ============================================================
+#
+# IP 3:  blk_mem_32bit_gen_REGEN_LL_0: -module_name mem_init
+# CONFIG.Coe_File {../../coe/point_source_vectors_64_by_64.coe}
+#
+# IP 6:  blk_rd_addr_mem_gen_no_reg_REGEN_LL_0: -module_name mem_rd_addr
+# CONFIG.Coe_File {../../coe/read_addr_vectors_64_by_64.coe}
+#
+# IP 7:  blk_wr_addr_mem_gen_no_reg_REGEN_LL_0: -module_name mem_wr_addr
+# CONFIG.Coe_File {../../coe/wr_addr_vectors_64_by_64.coe}
+# 
+# IP 14: -module_name  mem1_test_fwd_fft2d_src_image
+# CONFIG.Coe_File {../../coe/point_source_vectors_64_by_64.coe}
+#
+# IP 15: -module_name mem2_test_h_src_Image
+# CONFIG.Coe_File {../../coe/point_h_src_data_64_by_64.coe}
+#
+# IP 16: -module_name mem_h_src_Image
+# CONFIG.Coe_File {../../coe/point_h_src_2_data_64_by_64.coe}
+ 
+
+
+# IP 3 memory content initialization
+set ip_obj [get_ips mem_init]
+set coe_file [file normalize [file join $coe_dir "point_source_vectors_64_by_64.coe"]]
+
+puts "Setting COE file for IP : $ip_obj"
+puts "Coe_file path: $coe_file"
+
+if {![file exists $coe_file]} {
+    error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+
+
+
+# IP 6 memory content initialization
+set ip_obj [get_ips mem_rd_addr]
+set coe_file [file normalize [ file join $coe_dir "read_addr_vectors_64_by_64.coe"]]
+
+puts "Setting COE file for IP :  $ip_obj"
+puts "COE_file path : $coe_file"
+
+if {![file exists $coe_file]} {
+   error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+
+
+# IP 7 memory content initialization
+set ip_obj [get_ips mem_wr_addr]
+set coe_file [file normalize [ file join $coe_dir "wr_addr_vectors_64_by_64.coe"]]
+
+puts "Setting COE file for IP :  $ip_obj"
+puts "COE_file path : $coe_file"
+
+if {![file exists $coe_file]} {
+   error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+
+
+# IP 14 memory content initialization
+set ip_obj [get_ips mem1_test_fwd_fft2d_src_image]
+set coe_file [file normalize [ file join $coe_dir "point_source_vectors_64_by_64.coe"]]
+
+puts "Setting COE file for IP :  $ip_obj"
+puts "COE_file path : $coe_file"
+
+if {![file exists $coe_file]} {
+   error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+# IP 15 memory content initialization
+set ip_obj [get_ips mem2_test_h_src_image]
+set coe_file [file normalize [ file join $coe_dir "point_h_src_data_64_by_64.coe"]]
+
+puts "Setting COE file for IP :  $ip_obj"
+puts "COE_file path : $coe_file"
+
+if {![file exists $coe_file]} {
+   error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+# IP 16 memory content initialization
+set ip_obj [get_ips mem_h_src_image]
+set coe_file [file normalize [ file join $coe_dir "point_h_src_2_data_64_by_64.coe"]]
+
+puts "Setting COE file for IP :  $ip_obj"
+puts "COE_file path : $coe_file"
+
+if {![file exists $coe_file]} {
+   error "COE file not found: $coe_file"
+}
+
+set_property -dict [list \
+   CONFIG.Load_Init_File {true} \
+   CONFIG.Coe_File $coe_file \
+] $ip_obj
+
+
+
+foreach ip_name {mem_init mem_rd_addr mem_wr_addr mem1_test_fwd_fft2d_src_image  mem2_test_h_src_image mem_h_src_image} {
+    set ip_obj [get_ips $ip_name]
+
+    puts "--------------------------------"
+    puts "IP: $ip_name"
+    puts "Load_Init_File = [get_property CONFIG.Load_Init_File $ip_obj]"
+    puts "Coe_File       = [get_property CONFIG.Coe_File $ip_obj]"
+}
+
+# ============================================================
+# Disable OOC synth checkpoints before generating IP products
+# ============================================================
+
+foreach xci [get_files -quiet -all *.xci] {
+    puts "Disabling OOC checkpoint for: $xci"
+    set_property GENERATE_SYNTH_CHECKPOINT false $xci
+}
+
+
+# ============================================================
+# Generate IP
+# ============================================================
+
+
+generate_target all [get_ips]
+export_ip_user_files -of_objects [get_ips] -no_script -sync -force
+report_ip_status
+
+puts "XCI paths:"
+foreach ip [get_ips] {
+    puts "$ip -> [get_files -quiet -of_objects $ip *.xci]"
+}
