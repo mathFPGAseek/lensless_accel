@@ -361,13 +361,16 @@ end
     
     
     // Set Stop for H Proc
-    axi_write32_masked(SLV0,32'h00000040,32'h00000040); // Stop[3..0] = 0004 Stop at H Proc
+    axi_write32_masked(SLV0,32'h00000010,32'h00000010); // Note:
+                                                        // Bit 5 already set from 2dfft
+                                                        // Add Bit 4 to get
+                                                        // Stop[7..4] = 0011 = 3 Stop at H Proc
                                                         // WAVEFORM shows = ????
     //@(posedge aresetn); 
     repeat (10) @(posedge aclk);
                                                         
    // Clear Stop for 2D FFT
-    axi_write32_masked(SLV0,32'h00000000,32'h00000020); // Stop[3..0] = 0002 Clear Stop at 1D FFT
+   // axi_write32_masked(SLV0,32'h00000000,32'h00000020); // Stop[3..0] = 0002 Clear Stop at 1D FFT
                                                         // WAVEFORM shows = x0000_0220
     
     //@(posedge aresetn); 

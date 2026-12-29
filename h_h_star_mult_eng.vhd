@@ -146,28 +146,28 @@ begin
     -----------------------------------------.
     -- H H_star St mach contoller
     -----------------------------------------	 
-    U0 : entity work.h_hstar_inbound_state_machine_controller 
+   -- U0 : entity work.h_hstar_inbound_state_machine_controller 
     
-    GENERIC MAP(
-    	   g_USE_DEBUG_MODE_i => g_USE_DEBUG_MODE_i
-    )           
+   -- GENERIC MAP(
+   -- 	   g_USE_DEBUG_MODE_i => g_USE_DEBUG_MODE_i
+   -- )           
            
-    PORT MAP(                                
+   -- PORT MAP(                                
     	                                   
-    	  clk_i                  => clk_i,        -- : in std_logic; --clk_i,
-        rst_i                  => rst_i,        -- : in std_logic; --rst_i,
+   -- 	  clk_i                  => clk_i,        -- : in std_logic; --clk_i,
+   --     rst_i                  => rst_i,        -- : in std_logic; --rst_i,
                              
-        master_mode_i          => master_mode_i,-- : in std_logic_vector(4 downto 0);                                                                                      
-        valid_i                => port_1_valid_in_i,  -- : in std_logic; --
-        start_output_i         => ac_minus_bd_valid_d,
+   --     master_mode_i          => master_mode_i,-- : in std_logic_vector(4 downto 0);                                                                                      
+   --     valid_i                => port_1_valid_in_i,  -- : in std_logic; --
+   --     start_output_i         => ac_minus_bd_valid_d,
                            
-        s_axis_data_tlast_o    => open,-- : out std_logic;
+   --     s_axis_data_tlast_o    => open,-- : out std_logic;
         
-        buffer_addr_o          => addr_int,
+   --     buffer_addr_o          => addr_int,
                 
-        h_h_star_done_o        => h_h_star_done_o 
+   --     h_h_star_done_o        => h_h_star_done_o 
                             
-    );
+   -- );
  
 
 
@@ -388,8 +388,8 @@ U4: entity work.fp_mult -- B(Im)*C(Re)
   -----------------------------------------
   -- Output Data  & Output Valid
   -----------------------------------------	 
-  
-  valid_out_o    <= ac_minus_bd_valid_rrr and ad_plus_bc_valid_rrr;
-  data_out_o     <= PAD_EIGHT_ZEROS & ad_plus_bc_data_rrrr( 31 downto 0) & PAD_EIGHT_ZEROS & ac_minus_bd_data_rrrr(31 downto 0);
-  addr_out_o 	   <= PAD_NINE_ZEROS & addr_int;		                   
+  h_h_star_done_o  <= ac_minus_bd_valid_rrr and ad_plus_bc_valid_rrr;
+  valid_out_o      <= ac_minus_bd_valid_rrr and ad_plus_bc_valid_rrr;
+  data_out_o       <= PAD_EIGHT_ZEROS & ad_plus_bc_data_rrrr( 31 downto 0) & PAD_EIGHT_ZEROS & ac_minus_bd_data_rrrr(31 downto 0);
+  addr_out_o 	     <= PAD_NINE_ZEROS & addr_int;		                   
 end architecture struct;	
