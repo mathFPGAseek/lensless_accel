@@ -596,7 +596,9 @@ BEGIN
     		
     		when "00001" => -- 2d fft
     			mem_2_addr_mux_control_d <= "01";  --select memory controller
-    		 		
+    		
+	       when "00011" => -- H proc
+			    mem_2_addr_mux_control_d <= "00"; -- select memory controller
     		
     		when others =>
     		  mem_2_addr_mux_control_d <= "11"; -- select GND
@@ -618,7 +620,9 @@ BEGIN
     		when "00001" => -- 2d fft
     			mem_2_ctrl_mux_control_d <= "01";  --select memory controller
     		 		
-    		
+    		when "00011" => -- H proc
+			    mem_2_ctrl_mux_control_d <= "00";  --select memory controller
+
     		when others =>
     		  mem_2_ctrl_mux_control_d <= "11"; -- select GND
     			
